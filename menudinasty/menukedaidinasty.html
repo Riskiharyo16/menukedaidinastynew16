@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedai Dinasty</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Kedai Dinasty</header>
+
+<div class="container">
+  <h2>Pemesanan Menu</h2>
+
+  <label>Nomor Meja</label>
+  <input type="number" id="meja" placeholder="Masukkan nomor meja">
+
+  <h3>Pilih Menu</h3>
+
+  <div class="menu-list">
+    <div class="menu-card">
+      <img src="https://takestwoeggs.com/wp-content/uploads/2025/03/Overhead-plate-Nasi-Goreng-Indonesian-Fried-Rice.jpg">
+      <label>
+        <input type="checkbox" class="menu-item" data-harga="25000" data-waktu="10">
+        Nasi Goreng Spesial (Rp 25.000)
+      </label>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://fibercreme.com/wp-content/uploads/2025/05/perbedaan-bakmi-dan-mie-ayam_1.webp">
+      <label>
+        <input type="checkbox" class="menu-item" data-harga="20000" data-waktu="8">
+        Mie Ayam (Rp 20.000)
+      </label>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://img.lovepik.com/photo/60226/3064.jpg_wh860.jpg">
+      <label>
+        <input type="checkbox" class="menu-item" data-harga="15000" data-waktu="5">
+        Es Teh Manis (Rp 15.000)
+      </label>
+    </div>
+  </div>
+
+  <button id="btnPesan">Pesan Sekarang</button>
+
+  <div id="notifikasi"></div>
+</div>
+
+<!-- JavaScript (inline, aman untuk Vercel) -->
+<script>
+  document.getElementById("btnPesan").addEventListener("click", function () {
+    const meja = document.getElementById("meja").value;
+    const menuDipilih = document.querySelectorAll(".menu-item:checked");
+    const notifikasi = document.getElementById("notifikasi");
+
+    notifikasi.innerHTML = "";
+
+    if (meja === "" || meja <= 0) {
+      notifikasi.innerHTML = `
+        <div class="warning">⚠️ Masukkan nomor meja yang valid!</div>
+      `;
+      return;
+    }
+
+    if (menuDipilih.length === 0) {
+      notifikasi.innerHTML = `
+        <div class="warning">⚠️ Pilih minimal satu menu!</div>
+      `;
+      return;
+    }
+
+    let totalHarga = 0;
+    let totalWaktu = 0;
+    let daftarMenu = [];
+
+    menuDipilih.forEach(item => {
+      totalHarga += parseInt(item.dataset.harga);
+      totalWaktu += parseInt(item.dataset.waktu);
+      daftarMenu.push(item.parentElement.textContent.trim().split("(")[0]);
+    });
+
+    notifikasi.innerHTML = `
+      <div class="success">
+        ✅ <b>Pesanan Berhasil!</b><br><br>
+        <b>Meja:</b> ${meja}<br>
+        <b>Menu:</b> ${daftarMenu.join(", ")}<br>
+        <b>Total Harga:</b> Rp ${totalHarga.toLocaleString("id-ID")}<br>
+        <b>Estimasi Waktu:</b> ${totalWaktu} menit<br><br>
+        🧾 Silakan bayar di kasir.
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>
